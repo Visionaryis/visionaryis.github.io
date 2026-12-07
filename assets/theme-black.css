@@ -437,3 +437,11 @@ a.pop { cursor: pointer; }
 .concepts span { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 3px; }
 @media (max-width: 520px) { .concepts { grid-template-columns: 1fr; } .concepts a { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; align-items: center; } .concepts .thumb { grid-row: span 2; } .concepts b { margin-top: 0; align-self: end; } .concepts span:not(.thumb) { align-self: start; } }
 #engine, #engine-qam, #engine-credits, #engine-model { scroll-margin-top: 100px; }
+
+/* RCM 2027 promotion bar (rcm.html, index.html) */
+.promo-bar { background: var(--bg-2); border-bottom: 1px solid var(--line); font-size: 15px; }
+.promo-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding-top: 11px; padding-bottom: 11px; text-align: center; }
+.promo-bar .promo-tag { font: 600 11px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--bg); background: var(--red); padding: 4px 9px; border-radius: 4px; }
+.promo-bar span { color: var(--text); }
+.promo-bar a { font: 500 15px var(--head); color: var(--red-soft); text-decoration: none; }
+.promo-bar a:hover { text-decoration: underline; }
