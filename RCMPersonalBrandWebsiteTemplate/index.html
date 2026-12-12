@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbits · personal brand websites</title>
+<meta name="claude:search" content="A sales page for Orbits, a personal brand website template for multi-role thought leaders. Visitors preview three live styles (Jewel Wheel, Midnight Orbit, Editorial Wheel), read what is included and how the build works, and send an inquiry. Ivory and violet design with a large live site preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#0e0d14);--sf:light-dark(#fff,#17161f);--ink:light-dark(#14131a,#f4f2ec);--mu:light-dark(#5b5966,#a9a6b8);--hl:light-dark(#d9d5cb,#2e2c3a);--ac:light-dark(#5b3fe0,#a898ff);--deep:#14131a;--tint:light-dark(#ece8ff,#231d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,Futura,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--hl)}
+.small{font-size:13px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--hl)}
+header .w{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:44px}
+.logo b{font-weight:300;font-size:26px;letter-spacing:.02em}
+header nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+header nav a{text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ac)}
+@media(max-width:600px){header nav a:not(:last-child){display:none}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#top" aria-label="Orbits home"><svg viewBox="0 0 112 96" aria-hidden="true" fill="none"><circle cx="38" cy="48" r="34" stroke="#7a5cff" stroke-opacity=".35" stroke-width="5"/><circle cx="56" cy="48" r="34" stroke="#7a5cff" stroke-opacity=".7" stroke-width="5"/><circle cx="74" cy="48" r="34" stroke="currentColor" stroke-width="6"/></svg><b>orbits</b></a>
+  <nav><a href="#styles">Styles</a><a href="#included">What's included</a><a href="#how">How it works</a><a href="#start">Start yours</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,6vw,72px) 0}
+.hero h1{font-size:clamp(40px,5vw,60px)}
+.hero h1 em{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.hero p{color:var(--mu);font-size:19px;max-width:34ch;margin:20px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.browser{border:1px solid var(--hl);border-radius:12px;overflow:hidden;background:var(--sf);box-shadow:0 30px 80px rgba(20,19,26,.18)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hl);font-size:12px;color:var(--mu)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--hl)}
+.bar span{margin-left:10px}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden}
+.view iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="w hero" id="top">
+  <div>
+    <h1>Websites for people who are <em>more than one thing</em></h1>
+    <p>Speaker, author, advisor, explorer: a circle of personas that visitors explore by zooming in. Built from the system behind QuantumSalzman.com.</p>
+    <div class="ctas"><a class="btn" href="#styles">See the three styles</a><a class="btn ghost" href="#start">Start your site</a></div>
+  </div>
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>Live preview · try the style switcher at the top</span></div>
+    <div class="view"><iframe src="styles/jewel-wheel.html" title="Live template preview"></iframe></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--hl)}
+.sec h2{font-size:clamp(32px,4vw,48px);max-width:18em}
+.sec .lede{color:var(--mu);max-width:52ch;margin:14px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--sf);border:1px solid var(--hl);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .view iframe{pointer-events:none}
+.card div.t{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:28px}
+.card p{margin:0;color:var(--mu);font-size:15px;flex:1}
+.card a{font-weight:500;color:var(--ac);text-underline-offset:4px}
+.sw{display:flex;gap:4px}.sw i{width:18px;height:18px;border-radius:50%}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="styles"><div class="w">
+  <h2>Three starting styles, one engine</h2>
+  <p class="lede">Every style uses the same content file, so a client can switch looks at any point without rewriting a word. Each preview below opens with a live switcher for style and layout.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hl);border:1px solid var(--hl);border-radius:12px;overflow:hidden}
+.feat div{background:var(--sf);padding:24px}
+.feat h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:24px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mu);font-size:15px}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="included"><div class="w">
+  <h2>What every site includes</h2>
+  <p class="lede">A complete personal brand site, not a page builder theme.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.steps li{border-top:4px solid var(--c);padding-top:16px}
+.steps b{display:block;font-weight:500;font-size:19px;margin-bottom:6px}
+.steps span{color:var(--mu);font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.who li{list-style:none;border:1px solid var(--hl);border-radius:999px;padding:6px 14px;font-size:14px}
+.who{padding:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="how"><div class="w">
+  <h2>From questionnaire to live site</h2>
+  <p class="lede">You bring the photos and the story. The structure, design and build are done for you.</p>
+  <ol class="steps" id="steps"></ol>
+  <ul class="who" aria-label="Who it is for"><li>Keynote speakers</li><li>Founders and investors</li><li>Authors and podcasters</li><li>Advisors and consultants</li><li>Wellness and longevity experts</li><li>Creators and explorers</li></ul>
+</div></section>
+
+<style>
+.start{background:var(--deep);color:#f4f2ec}
+.start .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,64px);padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,8vw,96px)}
+.start h2{font-size:clamp(32px,4vw,48px)}
+.start p{color:#c9c6d6;max-width:44ch}
+.start a{color:#c9b8ff}
+form{display:grid;gap:14px;background:#1c1b26;border:1px solid #2e2c3a;border-radius:10px;padding:clamp(18px,3vw,28px)}
+form label{display:grid;gap:6px;font-size:13px;color:#c9c6d6}
+form input,form select,form textarea{font:inherit;font-size:16px;color:#f4f2ec;background:#0e0d14;border:1px solid #2e2c3a;border-radius:6px;padding:11px 12px;min-height:44px}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid #a898ff;outline-offset:1px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form button{justify-self:start;font:inherit;font-weight:500;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#7a5cff;color:#fff;cursor:pointer}
+#msg{margin:0;font-size:15px}
+@media(max-width:860px){.start .w,.r2{grid-template-columns:1fr}}
+</style>
+<section class="start" id="start"><div class="w">
+  <div>
+    <h2>Start your orbit</h2>
+    <p>Tell us your roles and the look you like. We will send the intake questionnaire and a first draft of your circle.</p>
+    <p>Prefer to talk? <a href="https://calendly.com/visionarymeetings/global">Book a call</a> or email alexandersalzman@gmail.com.</p>
+    <p class="small" style="color:#a9a6b8">Pricing on request.</p>
+  </div>
+  <form id="inq" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+    <div class="r2"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+    <label>Website or LinkedIn<input name="link" type="url" placeholder="https://"></label>
+    <label>Your roles, in a few words<textarea name="roles" rows="3" placeholder="Speaker, investor, author, traveller..." required></textarea></label>
+    <label>Style you like<select name="style"><option>Jewel Wheel</option><option>Midnight Orbit</option><option>Editorial Wheel</option><option>Not sure yet</option></select></label>
+    <input type="hidden" name="_subject" value="Orbits website inquiry">
+    <button type="submit">Send inquiry</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="w" style="padding:28px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between" ><span class="small">Orbits by Alex Salzman</span><span class="small">Sample personas shown in previews are fictional.</span></footer>
+
+<script>
+{
+const STY=[
+ {f:'jewel-wheel',n:'Jewel Wheel',d:'Ivory ground, jewel-toned colour wheel and round portraits. Warm, premium and close to the original Quantum Salzman look.',c:['#1F7A5C','#2B4C9B','#D08A2E','#A8324A','#1E8A92']},
+ {f:'midnight-orbit',n:'Midnight Orbit',d:'Dark starfield with persona planets slowly orbiting a central mark. Suits tech, longevity and future-facing brands.',c:['#2BA89A','#5B7CFA','#E0883A','#E0567A','#9B6BF0']},
+ {f:'editorial-wheel',n:'Editorial Wheel',d:'Crisp white, black and signal red with an italic serif and heavy sans wordmark. Suits authors, advisors and finance.',c:['#1D1D1F','#E4002B','#2F5D8A','#B5651D','#3D6B4F']}];
+document.getElementById('cards').innerHTML=STY.map(s=>`<article class="card"><div class="view"><iframe loading="lazy" tabindex="-1" src="styles/${s.f}.html" title="${s.n} preview"></iframe></div><div class="t"><div class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><h3>${s.n}</h3><p>${s.d}</p><a href="styles/${s.f}.html">Open full preview</a></div></article>`).join('');
+const F=[
+ ['Persona wheel or orbit','Four to eight roles arranged in a circle, with the connections between them drawn inside.'],
+ ['Zoom-in persona pages','Each role opens into its own page with a colour reveal, a role switcher and a link to the next role.'],
+ ['Seven collage frames','Social post, polaroid, session log, heritage, event badge, video and product frames for every kind of photo.'],
+ ['Collaboration form','A built-in inquiry form for brands, venues and events, connected to the client’s own inbox.'],
+ ['Mobile and dark mode','Designed for phones first, with light and dark versions and reduced-motion support.'],
+ ['Your domain, no platform fees','A static site deployed to GitHub Pages or any host, on the client’s own domain.']];
+document.getElementById('feat').innerHTML=F.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+const S=[['#1F7A5C','Intake','A short questionnaire and call to map your roles, audience and goals.'],['#2B4C9B','Persona map','We shape 4 to 8 personas, how they connect and the line that links each to the next.'],['#D08A2E','Content fill','Your photos, captions, reviews and stats placed into collage pages.'],['#A8324A','Launch','Your chosen style goes live on your own domain, with your contact form connected.']];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<li style="--c:${s[0]}"><b>${i+1}. ${s[1]}</b><span>${s[2]}</span></li>`).join('');
+const fit=()=>document.querySelectorAll('.view').forEach(v=>{const f=v.querySelector('iframe');f.style.transform=`scale(${v.clientWidth/1440})`});
+const ro=new ResizeObserver(fit);document.querySelectorAll('.view').forEach(v=>ro.observe(v));fit();
+const fm=document.getElementById('inq'),msg=document.getElementById('msg');
+fm.addEventListener('submit',e=>{e.preventDefault();
+ const bad=[...fm.querySelectorAll('[required]')].filter(x=>!x.value.trim());
+ if(bad.length){msg.textContent='Please add your name, email and roles.';bad[0].focus();return}
+ if(fm.action.includes('YOUR_FORM_ID')){msg.textContent='This form is not connected yet. Please email alexandersalzman@gmail.com.';return}
+ fetch(fm.action,{method:'POST',body:new FormData(fm),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;fm.reset();msg.textContent='Thank you. We will be in touch soon.'}).catch(()=>{msg.textContent='Could not send from here. Please email alexandersalzman@gmail.com.'});
+});
+}
+</script>
+</body>
+</html>
