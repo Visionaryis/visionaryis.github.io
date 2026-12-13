@@ -305,12 +305,13 @@
     }
 
     /* ---- switcher ---- */
-    app.querySelectorAll('.switcher button').forEach(function (b) {
+    app.querySelectorAll('.switcher button[data-k]').forEach(function (b) {
       b.addEventListener('click', function () { state[b.dataset.k] = b.dataset.v; remount(); });
     });
 
     return {
-      cur: function () { return cur; }, open: open, close: close, N: N,
+      cur: function () { return cur; }, open: open, close: close, N: N, hi: hi, panels: panels,
+      openAt: function (i) { var p = screenPt(i); open(i, p[0], p[1]); },
       destroy: function () { cancelAnimationFrame(raf); document.body.style.overflow = ''; },
       openHash: function () { var h = (location.hash || '').slice(1); S.forEach(function (s, i) { if (s.id === h) { var keep = reduce; reduce = true; var p = screenPt(i); open(i, p[0], p[1]); reduce = keep; } }); }
     };
@@ -318,9 +319,33 @@
   function switcherHTML() {
     function btn(k, v, l) { return '<button type="button" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (state[k] === v) + '">' + l + '</button>'; }
     return '<div class="switcher" role="toolbar" aria-label="Preview styles"><span>Style</span>' + btn('theme', 'jewel', 'Jewel') + btn('theme', 'midnight', 'Midnight') + btn('theme', 'editorial', 'Editorial') +
-      '<span>Layout</span>' + btn('layout', 'wheel', 'Wheel') + btn('layout', 'orbit', 'Orbit') + '</div>';
+      '<span>Layout</span>' + btn('layout', 'wheel', 'Wheel') + btn('layout', 'orbit', 'Orbit') + '<button type="button" class="demo-btn">Play demo</button></div>';
   }
-  function remount() { if (ctl) ctl.destroy(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} ctl = mount(); }
+  /* ---- Auto demo: highlight a persona, zoom in with its colour, hop to the next persona, zoom back out.
+     Runs when PRESET.autoplay is set (or "Play demo" is pressed); stops at the first real click, tap, key or scroll. ---- */
+  var demo = { on: false, t: 0, k: 0 };
+  function demoStop() { demo.on = false; clearTimeout(demo.t); }
+  function demoStart(delay) {
+    if (reduceMQ.matches) return;
+    demoStop(); demo.on = true;
+    var steps = [
+      function () { if (ctl.cur() >= 0) ctl.close(); return 1400; },
+      function () { ctl.hi(demo.k); return 1500; },
+      function () { ctl.hi(null); ctl.openAt(demo.k); return 2400; },
+      function () { var p = ctl.panels[demo.k]; p.scrollTo({ top: Math.min(360, p.scrollHeight), behavior: 'smooth' }); return 2200; },
+      function () { var n = (demo.k + 1) % ctl.N, b = ctl.panels[demo.k].querySelectorAll('.spectrum button')[n]; if (b) b.click(); demo.k = n; return 2600; },
+      function () { ctl.close(); demo.k = (demo.k + 2) % ctl.N; return 1800; }
+    ], i = 0;
+    function run() { if (!demo.on) return; var wait = steps[i](); i = (i + 1) % steps.length; demo.t = setTimeout(run, wait); }
+    demo.t = setTimeout(run, delay || 0);
+  }
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (!demo.on) return; if (e.target.closest && e.target.closest('.demo-btn')) return; demoStop(); }, { capture: true, passive: true });
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.demo-btn')) { demo.k = ctl.cur() >= 0 ? ctl.cur() : 0; demoStart(0); } });
+  window.OrbitsDemo = { start: function () { demoStart(0); }, stop: demoStop };
+
+  function remount() { demoStop(); if (ctl) ctl.destroy(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} ctl = mount(); }
 
   document.addEventListener('keydown', function (e) {
     var lb = document.getElementById('lb');
@@ -333,4 +358,5 @@
   });
   ctl = mount();
   ctl.openHash();
+  if (PRESET.autoplay) { demo.k = PRESET.startAt || 0; demoStart(PRESET.autoplayDelay || 2200); }
 })();

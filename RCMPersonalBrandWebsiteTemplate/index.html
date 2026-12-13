@@ -50,6 +50,8 @@ header nav a:hover{color:var(--ac)}
 .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hl);font-size:12px;color:var(--mu)}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--hl)}
 .bar span{margin-left:10px}
+.bar button{margin-left:auto;font:inherit;font-size:12px;color:var(--ink);background:none;border:1px solid var(--hl);border-radius:999px;padding:4px 12px;min-height:30px;cursor:pointer}
+.bar button:hover{border-color:var(--ink)}
 .view{position:relative;aspect-ratio:16/10;overflow:hidden}
 .view iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
@@ -61,8 +63,8 @@ header nav a:hover{color:var(--ac)}
     <div class="ctas"><a class="btn" href="#styles">See the three styles</a><a class="btn ghost" href="#start">Start your site</a></div>
   </div>
   <div class="browser">
-    <div class="bar"><i></i><i></i><i></i><span>Live preview · try the style switcher at the top</span></div>
-    <div class="view"><iframe src="styles/jewel-wheel.html" title="Live template preview"></iframe></div>
+    <div class="bar"><i></i><i></i><i></i><span>Live demo · click any persona to take over</span><button type="button" id="replay">Replay demo</button></div>
+    <div class="view"><iframe id="heroFrame" src="styles/demo-jewel-wheel.html" title="Live template demo"></iframe></div>
   </div>
 </section>
 
@@ -82,7 +84,7 @@ header nav a:hover{color:var(--ac)}
 </style>
 <section class="sec" id="styles"><div class="w">
   <h2>Three starting styles, one engine</h2>
-  <p class="lede">Every style uses the same content file, so a client can switch looks at any point without rewriting a word. Each preview below opens with a live switcher for style and layout.</p>
+  <p class="lede">Every style uses the same content file, so a client can switch looks at any point without rewriting a word. Each card plays the zoom-in sequence on its own; open a full preview to click through it and switch style and layout live.</p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -157,7 +159,7 @@ const STY=[
  {f:'jewel-wheel',n:'Jewel Wheel',d:'Ivory ground, jewel-toned colour wheel and round portraits. Warm, premium and close to the original Quantum Salzman look.',c:['#1F7A5C','#2B4C9B','#D08A2E','#A8324A','#1E8A92']},
  {f:'midnight-orbit',n:'Midnight Orbit',d:'Dark starfield with persona planets slowly orbiting a central mark. Suits tech, longevity and future-facing brands.',c:['#2BA89A','#5B7CFA','#E0883A','#E0567A','#9B6BF0']},
  {f:'editorial-wheel',n:'Editorial Wheel',d:'Crisp white, black and signal red with an italic serif and heavy sans wordmark. Suits authors, advisors and finance.',c:['#1D1D1F','#E4002B','#2F5D8A','#B5651D','#3D6B4F']}];
-document.getElementById('cards').innerHTML=STY.map(s=>`<article class="card"><div class="view"><iframe loading="lazy" tabindex="-1" src="styles/${s.f}.html" title="${s.n} preview"></iframe></div><div class="t"><div class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><h3>${s.n}</h3><p>${s.d}</p><a href="styles/${s.f}.html">Open full preview</a></div></article>`).join('');
+document.getElementById('cards').innerHTML=STY.map(s=>`<article class="card"><div class="view"><iframe loading="lazy" tabindex="-1" src="styles/demo-card-${s.f}.html" title="${s.n} preview"></iframe></div><div class="t"><div class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><h3>${s.n}</h3><p>${s.d}</p><a href="styles/${s.f}.html">Open full preview</a></div></article>`).join('');
 const F=[
  ['Persona wheel or orbit','Four to eight roles arranged in a circle, with the connections between them drawn inside.'],
  ['Zoom-in persona pages','Each role opens into its own page with a colour reveal, a role switcher and a link to the next role.'],
@@ -168,6 +170,7 @@ const F=[
 document.getElementById('feat').innerHTML=F.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 const S=[['#1F7A5C','Intake','A short questionnaire and call to map your roles, audience and goals.'],['#2B4C9B','Persona map','We shape 4 to 8 personas, how they connect and the line that links each to the next.'],['#D08A2E','Content fill','Your photos, captions, reviews and stats placed into collage pages.'],['#A8324A','Launch','Your chosen style goes live on your own domain, with your contact form connected.']];
 document.getElementById('steps').innerHTML=S.map((s,i)=>`<li style="--c:${s[0]}"><b>${i+1}. ${s[1]}</b><span>${s[2]}</span></li>`).join('');
+document.getElementById('replay').addEventListener('click',()=>{try{document.getElementById('heroFrame').contentWindow.OrbitsDemo.start()}catch(e){}});
 const fit=()=>document.querySelectorAll('.view').forEach(v=>{const f=v.querySelector('iframe');f.style.transform=`scale(${v.clientWidth/1440})`});
 const ro=new ResizeObserver(fit);document.querySelectorAll('.view').forEach(v=>ro.observe(v));fit();
 const fm=document.getElementById('inq'),msg=document.getElementById('msg');

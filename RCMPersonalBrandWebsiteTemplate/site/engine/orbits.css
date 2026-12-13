@@ -219,6 +219,7 @@ body:has(.panel.open) footer.site { visibility: hidden; }
 body:has(.panel.open) .sample-flag { display: none; }
 @media (max-width: 860px) { .switcher { position: static; transform: none; margin: 10px auto 0; border-radius: 16px; width: fit-content; } .sample-flag { position: static; display: block; width: fit-content; margin: 10px auto 0; } #wheel .lbl { font-size: 20px; } #wheel .lbl.lbl2 { font-size: 17px; } }
 .switcher button { font: inherit; font-size: 13px; border: 1px solid transparent; background: none; color: var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.switcher .demo-btn { border-color: var(--hairline); }
 .switcher button[aria-pressed=true] { background: var(--ink); color: var(--ground); }
 body:has(.panel.open) .switcher { display: none; }
 
