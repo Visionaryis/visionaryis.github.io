@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Access-X • Relationships</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#183932;font:15px/1.5 system-ui}header,main{padding:20px max(5%,(100% - 1160px)/2)}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#103f38;color:white}strong{font-size:22px;letter-spacing:-1px}header span{color:#c6e8d9}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #cedbd4;border-radius:9px;background:white;padding:10px 13px}button{cursor:pointer;font-weight:550;font-size:14px}button:hover,.selected{background:#e0efe6}button.primary{background:#126151;color:white;border-color:transparent}button.primary:hover{background:#094338}h1,h2{font-family:Georgia;font-weight:400;margin:10px 0;line-height:1.2}h1{font-size:42px}h2{font-size:30px}h3{margin:18px 0 7px;font-size:16px}small,label{display:block;color:#536e66;font-size:13px}label{margin:13px 0}input,textarea,select{width:100%;color:#183932}textarea{min-height:95px;resize:vertical}section,aside,dialog{background:white;border:1px solid #dde5df;border-radius:16px;padding:23px}article{display:grid;grid-template-columns:32% 1fr;gap:18px;margin:20px 0}.person{width:100%;display:flex;align-items:center;text-align:left;gap:12px;border:0;margin-top:6px;padding:13px 8px}.avatar{background:#d7eae2;border-radius:50%;padding:10px;min-width:42px;text-align:center}.person:nth-child(odd) .avatar{background:#f4e6cf}.tag{display:inline-block;padding:4px 10px;background:#eef2ef;font-size:13px;border-radius:20px;margin:4px 4px 4px 0}.guide{background:#e1eee4;border:0;margin-top:18px}hr{border:none;border-top:1px solid #e1e7e1;margin:18px 0}dialog{width:min(590px,96vw);color:inherit}dialog::backdrop{background:#082e2aac}p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 14px}.task{padding:10px 0;border-bottom:1px solid #eee}#warning{color:#923700} @media(max-width:740px){article{grid-template-columns:1fr}aside{max-height:300px;overflow:auto}h1{font-size:32px}section,aside{padding:15px}}
-</style>
-<header><strong>✳ &nbsp; Access-X</strong><span>Relationship Capital Management</span><span>Review 0.2 · Sample data only</span></header>
-<main><div id=warning></div><div class=row><h1>Relationships</h1><div><button onclick="feedback()">Feedback</button> <button onclick="guide()">Getting started</button> <button class=primary onclick="imports()">＋ Import CSV</button></div></div>
+.scroll{max-height:42vh;overflow:auto}.map{display:grid;grid-template-columns:1fr 45%;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:6px}.map span,td{overflow-wrap:anywhere}.map small{display:block}.map select{min-width:0;margin:0}table{border-collapse:collapse;font-size:14px;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd;min-width:95px}th{background:#103f38;color:white;position:sticky;top:0}td:first-child,th:first-child{min-width:40px}dialog:has(.scroll){width:min(850px,96vw)} </style>
+<header><strong>✳ &nbsp; Access-X</strong><span>Relationship Capital Management</span><span>Review 0.3 · Sample data only</span></header>
+<main><div id=warning></div><div class=row><h1>Relationships</h1><div><button onclick="feedback()">Feedback</button> <button onclick="guide()">Getting started</button> <button class=primary onclick="imports()">＋ Import contacts</button></div></div>
 <div id=top></div><article><aside><input id=q placeholder="Search people or campaigns" aria-label="Search" oninput="list()"><div id=people></div></aside><section id=profile></section></article>
 <small>Saved in this browser when available. No account, email delivery or external notifications. Use fictional data only.</small></main>
 <dialog id=box></dialog>
@@ -33,14 +33,14 @@ const field=(label,id,value='',type='text')=>'<label>'+label+'<input required na
 const area=(label,id,value='')=>'<label>'+label+'<textarea name="'+id+'">'+esc(value)+'</textarea></label>'
 function choose(i){index=i;render()}
 function list(){
- $('people').innerHTML=state.people.map((p,i)=>[p.name,p.company,p.email,...p.tags].join(' ').toLowerCase().includes($('q').value.toLowerCase())?
+ $('people').innerHTML=state.people.map((p,i)=>[p.name,p.company,p.email,p.title,p.linkedin,p.phone,...p.tags].join(' ').toLowerCase().includes($('q').value.toLowerCase())?
  '<button class="person '+(i===index?'selected':'')+'" onclick="choose('+i+')"><span class=avatar>'+esc(p.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))+'</span><span>'+esc(p.name)+(p.priority?' ★':'')+'<small>'+esc(p.company)+'</small></span></button>':'').join('')||'No matches'
 }
 function render(){
  const p=person(),tasks=state.people.flatMap((a,i)=>a.tasks.map((t,j)=>({...t,i,j,name:a.name}))).filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date))
  $('top').innerHTML='<section class=guide><small>YOUR OBJECTIVE · '+state.steps.length+'/4 onboarding steps</small><b>'+esc(state.goal)+'</b><h3>Open reminders · '+tasks.length+'</h3>'+ (tasks.map(t=>'<div class="row task"><button onclick="choose('+t.i+')">'+esc(t.name)+'</button><span>'+esc(t.owner+' · '+t.action)+'</span><b>'+(t.date<day()?'Overdue · ':t.date===day()?'Today · ':'')+esc(t.date)+'</b><button onclick="state.people['+t.i+'].tasks['+t.j+'].done=true;save()">Complete</button></div>').join('')||'Select a person and add meeting notes to schedule a follow-up.')+'</section>'
  list()
- $('profile').innerHTML='<div class=row><h2>'+esc(p.name)+'</h2><button onclick="person().priority=!person().priority;save()">'+(p.priority?'★ Top relationship':'☆ Mark priority')+'</button></div><small>'+esc(p.company+' · '+p.email)+'</small>'+p.tags.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'<hr><div class=row><button onclick="interview()">Add context</button><button onclick="brief()">Prepare meeting</button><button class=primary onclick="meeting()">＋ Meeting notes</button></div><h3>Relationship history</h3>'+p.history.slice().reverse().map(x=>'<p>'+esc(x)+'</p>').join('')+p.tasks.map(t=>'<hr><b>'+esc(t.action)+(t.done?' ✓':'')+'</b>'+area('Unsent draft','draft',t.draft)+'<button onclick="person().tasks['+p.tasks.indexOf(t)+'].draft=this.previousElementSibling.querySelector(\'textarea\').value;save()">Save draft</button>').join('')
+ $('profile').innerHTML='<div class=row><h2>'+esc(p.name)+'</h2><button onclick="person().priority=!person().priority;save()">'+(p.priority?'★ Top relationship':'☆ Mark priority')+'</button></div><small>'+esc([p.company,p.email].filter(Boolean).join(' · '))+'</small>'+details(p)+p.tags.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'<hr><div class=row><button onclick="interview()">Add context</button><button onclick="brief()">Prepare meeting</button><button class=primary onclick="meeting()">＋ Meeting notes</button></div><h3>Relationship history</h3>'+p.history.slice().reverse().map(x=>'<p>'+esc(x)+'</p>').join('')+p.tasks.map(t=>'<hr><b>'+esc(t.action)+(t.done?' ✓':'')+'</b>'+area('Unsent draft','draft',t.draft)+'<button onclick="person().tasks['+p.tasks.indexOf(t)+'].draft=this.previousElementSibling.querySelector(\'textarea\').value;save()">Save draft</button>').join('')
 }
 function guide(){openForm('Getting started',field('What do you want to achieve?','goal',state.goal)+['Save your objective','Import the sample list and review Sam’s match','Add context to a relationship','Prepare a meeting, then approve a follow-up'].map((s,i)=>'<p>'+(state.steps.includes(i+1)?'✓ ':i+1+'. ')+s+'</p>').join(''),'Save objective',v=>{state.goal=v.goal;save(1)})}
 function interview(){openForm('Relationship context',area('How did you meet?','origin')+area('What can each of you offer?','value')+area('Research note and source','source'),'Save context',v=>{let lines=Object.entries(v).filter(([k,x])=>x.trim()).map(([k,x])=>k+' — '+x);if(!lines.length)throw Error('Enter a note first.');person().history.push(day()+' · '+lines.join('\n'));save(3)})}
@@ -55,45 +55,164 @@ function meeting(){const p=person();openForm('Meeting notes',upload+area('Paste 
  p.tasks.push(t);p.history.push(day()+' · Meeting notes\n'+v.notes);save(4)
  })
 })}
-function parse(text){
+function parse(text,d=","){
  let rows=[],row=[],s='',quote=false
  for(let i=0;i<text.length;i++){
  const c=text[i]
  if(c==='"'){if(quote&&text[i+1]==='"'){s+='"';i++}else quote=!quote}
- else if(!quote&&(c===','||c==='\n')){row.push(s.trim());s='';if(c==='\n'){rows.push(row);row=[]}}
+ else if(!quote&&(c===d||c==='\n')){row.push(s.trim());s='';if(c==='\n'){rows.push(row);row=[]}}
  else s+=c
  }
  if(quote)throw Error('Unclosed quote')
  row.push(s.trim());rows.push(row)
  return rows.filter(r=>r.some(Boolean))
 }
-function imports(){openForm('Import CSV','Use fictional data. Replace the sample below or choose a CSV. '+upload+area('Required headers in any order','csv','Name,Email,Company,Campaign\nSam Lee,SAM@example.invalid,Northstar,Seed\nAli Reed,ali@example.invalid,Harbor,Partnerships'),'Preview changes',v=>{
- const [h,...rows]=parse(v.csv),headers=h?.map(x=>x.toLowerCase())
- if(!rows.length||headers.length!==4||!['name','email','company','campaign'].every(x=>headers.includes(x)))throw Error('Use Name, Email, Company, Campaign and at least one row.')
- let next=JSON.parse(JSON.stringify(state.people)),summary=[],count=0
- for(const r of rows){
- const [name,email,company,tag]=['name','email','company','campaign'].map(k=>r[headers.indexOf(k)])
- if(r.length!==4||!name||!email||!/^\S+@\S+\.\S+$/.test(email)||!tag){summary.push('Skipped · missing or invalid fields · '+r.join(' / '));continue}
- let p=next.find(x=>x.email===email.toLowerCase())
- if(p&&(p.name.toLowerCase()!==name.toLowerCase()||p.company&&company&&p.company!==company)||!p&&next.some(x=>x.name.toLowerCase()===name.toLowerCase())){summary.push('Held · check identity · '+name+' '+email);continue}
- if(!p){p={name,email:email.toLowerCase(),company,tags:[],history:[],tasks:[]};next.push(p);summary.push('New · '+name+' · '+tag)}
- else if(p.tags.includes(tag)){summary.push('Unchanged · '+name);continue}
- else summary.push('Match · '+name+' · add '+tag+' · retain '+p.tags.join(', '))
- p.tags.push(tag);p.history.push(day()+' · CSV · '+email+' · '+tag);count++
+
+const aliases={
+ name:'Name|Full name|Contact|Contact name|Display name',
+ first:'First name|Given name|First',last:'Last name|Family name|Surname|Last',
+ email:'Email|Email address|E-mail 1 - Value|Work email|Primary email',
+ company:'Company|Organization|Employer|Company name|Organization 1 - Name',
+ title:'Title|Position|Job title|Role|Organization 1 - Title',
+ linkedin:'LinkedIn|LinkedIn URL|LinkedIn profile|Profile URL',
+ phone:'Phone|Telephone|Mobile|Phone number|Phone 1 - Value',
+ website:'Website|Company website',location:'Location|City',connected:'Connected on|Connection date',
+ notes:'Notes|Context',campaign:'Campaign|Tag|Campaign name|Group'
+}
+const normalize=s=>String(s||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'')
+const label=k=>aliases[k].split('|')[0]
+function repair(value){
+ if(!/[√ÃÂÊ]/.test(value))return value
+ for(const encoding of ['macintosh','windows-1252']){
+ try{
+ const chars=new TextDecoder(encoding).decode(Uint8Array.from({length:256},(_,i)=>i))
+ const bytes=Array.from(value,c=>chars.indexOf(c))
+ if(bytes.includes(-1))continue
+ return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(bytes))
+ }catch{}
  }
- openForm('Review import','<p>'+esc(summary.join('\n'))+'</p>','Approve '+count+' changes',()=>{
- if(count){state.people=next;$('q').value='';save(2)}else save()
+ return value
+}
+function detect(text,sep){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
+ const start=lines.slice(0,20).findIndex(l=>/first name/i.test(l)&&/last name/i.test(l)&&/connected on/i.test(l))
+ if(start>0)lines.splice(0,start)
+ let d=sep||[',','\t',';','|'].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0]
+ const [h,...rows]=parse(lines.join('\n'),d)
+ if(!rows.length||h.length<2)throw Error('Include a header and at least one row. Check the separator or paste cells from a spreadsheet.')
+ const keys=h.map((x,i)=>{
+ if(normalize(x)==='url')return h.some(y=>normalize(y)==='connectedon')||rows.slice(0,20).some(r=>/linkedin\.com\/in\//i.test(r[i]))?'linkedin':'website'
+ return Object.keys(aliases).find(k=>aliases[k].split('|').some(a=>normalize(a)===normalize(x)))||'custom'
  })
-})}
+ return {h,rows:rows.map(r=>r.map(repair)),keys}
+}
+function profileId(x){
+ const m=String(x||'').trim().match(/^(?:https?:\/\/)?(?:[\w-]+\.)?linkedin\.com\/in\/([^/?#\s]+)\/?(?:[?#].*)?$/i)
+ return m?m[1].toLowerCase():''
+}
+function plan(data,keys,fallback){
+ const {rows,h}=data, used=keys.filter(k=>!['custom','skip'].includes(k))
+ if(new Set(used).size!==used.length)throw Error('Each standard field can be mapped once. Keep extra columns as custom fields or ignore them.')
+ if(!used.some(k=>['first','last','name'].includes(k)))throw Error('Map a name or first and last name.')
+ const next=JSON.parse(JSON.stringify(state.people)),review=[]
+ let count=0
+ rows.forEach((row,i)=>{
+ const v={},extra=[]
+ keys.forEach((k,j)=>{
+ if(k==='custom'){if(row[j])extra.push([h[j]||'Column '+(j+1),row[j]])}
+ else if(k!=='skip')v[k]=row[j]||''
+ })
+ const name=v.name||[v.first,v.last].filter(Boolean).join(' '),email=(v.email||'').toLowerCase(),id=profileId(v.linkedin),tag=v.campaign||fallback
+ const status=s=>review.push([i+1,s,name,email||v.linkedin||'—',v.company,tag])
+ if(row.length!==h.length)return status('Held · expected '+h.length+' fields, got '+row.length)
+ if(!name)return status('Held · missing name')
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return status('Held · invalid email')
+ if(v.linkedin&&!id)return status('Held · check LinkedIn URL')
+ if(!email&&!id)return status('Held · needs email or LinkedIn')
+ if(!tag)return status('Held · choose campaign')
+ if(/[√�]|Ã.|Â /.test(row.join(' ')))return status('Held · check text encoding')
+ const matches=next.filter(p=>email&&email===(p.email||'').toLowerCase()||id&&id===profileId(p.linkedin))
+ let p=matches[0]
+ const same=(x,y)=>x.trim().toLowerCase()===y.trim().toLowerCase()
+ if(matches.length>1||p&&(!same(name,p.name)||email&&p.email&&!same(email,p.email)||id&&p.linkedin&&profileId(p.linkedin)!==id||v.company&&p.company&&!same(v.company,p.company)))return status('Held · conflicting identity')
+ if(!p&&next.some(q=>same(q.name,name)))return status('Held · possible namesake')
+ const fresh=!p
+ if(fresh)p={name,email,company:'',tags:[],history:[],tasks:[]}
+ let changed=fresh
+ for(const k of ['email','linkedin','company','title','connected','phone','location','website','notes']){
+ const value=k==='email'?email:v[k]
+ if(!value)continue
+ if(!p[k]){p[k]=value;changed=true}
+ else if(k!=='linkedin'&&!same(value,p[k]))extra.push([label(k),value])
+ }
+ for(const [key,val] of extra){
+ p.extra??=[]
+ if(!p.extra.some(([a,b])=>a===key&&b===val)){p.extra.push([key,val]);changed=true}
+ }
+ if(!p.tags.some(t=>same(t,tag))){p.tags.push(tag);changed=true}
+ if(!changed)return status('Duplicate · unchanged')
+ if(fresh)next.push(p)
+ p.history.push(day()+' · Import · '+tag+' · '+(email||v.linkedin))
+ count++;status(fresh?'New':'Update')
+ })
+ return {next,count,review}
+}
+function details(p){
+ return [...['title','linkedin','connected','phone','website','location','notes'].filter(k=>p[k]).map(k=>[label(k),p[k]]),...(p.extra||[])].map(([k,v])=>'<div style="overflow-wrap:anywhere"><b>'+esc(k)+'</b> · '+esc(v)+'</div>').join('')
+}
+
+const sample='First Name,Last Name,URL,Email Address,Company,Position,Connected On\nSam,Lee,,sam@example.invalid,Northstar,Director,2026-10-30\nAli,Reed,https://www.linkedin.com/in/access-x-fictional-demo-001,,Harbor,Founder,2026-10-30'
+const options=(pairs,val)=>pairs.map(([k,t])=>'<option value="'+esc(k)+'" '+(val===k?'selected':'')+'>'+esc(t)+'</option>').join('')
+const grid=(heads,rows)=>'<div class=scroll><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function imports(){
+ let input=sample,sep='',fallback='LinkedIn',data,keys
+ function source(){
+ openForm('Import contacts','<p>Use fictional data only. Upload CSV, TSV or text, or paste cells from Sheets or Excel. Include the column names.</p><input aria-label="Choose contact file" type=file accept=".csv,.tsv,.txt"><label>Separator<select name=sep>'+options([['','Automatic'],[',','Comma'],['tab','Tab'],[';','Semicolon'],['|','Vertical bar']],sep)+'</select></label>'+area('Contact data','csv',input)+'<small>For accented names, export as UTF-8. If names look garbled, check them before approval.</small>','Map columns',v=>{
+ input=v.csv;sep=v.sep;data=detect(input,sep==='tab'?'\t':sep);keys=data.keys
+ fallback=keys.includes('connected')?'LinkedIn':keys.includes('campaign')?'':'Imported'
+ mapping()
+ })
+ const file=$('box').querySelector('input[type=file]')
+ file.onchange=async()=>{
+ const f=file.files[0];if(!f)return
+ const form=file.form,btn=form.querySelector('.primary')
+ btn.disabled=true;form.elements.csv.value=''
+ try{
+ const buf=await f.arrayBuffer(),bytes=new Uint8Array(buf)
+ let encoding=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8'
+ let text
+ try{text=new TextDecoder(encoding,{fatal:true}).decode(buf)}catch{text=new TextDecoder('windows-1252').decode(buf)}
+ form.elements.csv.value=text
+ $('error').innerText=''
+ }catch{$('error').innerText='Could not read file. Export as CSV or paste the data.'}finally{btn.disabled=false}
+ }
+ }
+ function mapping(){
+ const choices=[...Object.keys(aliases).map(k=>[k,label(k)]),['custom','Keep custom field'],['skip','Ignore']]
+ openForm('Match columns','<p>'+data.rows.length+' rows · Use a name and either email or LinkedIn profile. Custom fields appear on the contact.</p><div class=scroll>'+data.h.map((h,i)=>'<label class=map><span>'+esc(h||'Column '+(i+1))+'<small>'+esc(data.rows.find(r=>r[i])?.[i]||'Empty')+'</small></span><select name="m'+i+'">'+options(choices,keys[i])+'</select></label>').join('')+'</div><label>Campaign for rows without one<input name=campaign value="'+esc(fallback)+'" placeholder="e.g. Bangkok roundtable"></label><button type=button id=back>Back to data</button> ','Preview changes',v=>{
+ keys=data.h.map((_,i)=>v['m'+i]);fallback=v.campaign.trim()
+ const {next,count,review}=plan(data,keys,fallback)
+ const held=review.filter(r=>r[1].startsWith('Held')).length
+ openForm('Review import','<p>'+count+' changes · '+held+' held · '+(review.length-count-held)+' unchanged</p>'+grid(['Row','Decision','Name','Email or LinkedIn','Company','Campaign'],review)+'<p>Held and unchanged rows will be skipped.</p><button type=button id=back>Edit mapping</button> ',count?'Approve '+count+' changes':'Return to mapping',()=>{
+ if(!count)return mapping()
+ state.people=next;$('q').value='';save(2)
+ })
+ $('back').onclick=mapping
+ })
+ $('back').onclick=source
+ }
+ source()
+}
+
 render()
 function feedback(){
  const notes=state.feedback||[]
- openForm('Review 0.2', '<p>Try importing the sample list, preparing a meeting and approving a reminder. Record what worked and what you would change.</p><small>Notes stay in this browser. Export saved notes to share them manually. Use fictional examples only.</small><label>Area<select name="area"><option>Onboarding</option><option>Import</option><option>Relationships</option><option>Meeting preparation</option><option>Follow-up</option><option>Overall</option></select></label>'+area('Feedback','note')+'<h3>Saved notes ('+notes.length+')</h3>'+notes.map(n=>'<p>'+esc(n.area+' · '+n.note)+'</p>').join('')+(notes.length?'<button type="button" onclick="exportReview()">Export saved notes</button> ':''),'Save note',v=>{
+ openForm('Review 0.3', '<p>Try importing the sample list, preparing a meeting and approving a reminder. Record what worked and what you would change.</p><small>Notes stay in this browser. Export saved notes to share them manually. Use fictional examples only.</small><label>Area<select name="area"><option>Onboarding</option><option>Import</option><option>Relationships</option><option>Meeting preparation</option><option>Follow-up</option><option>Overall</option></select></label>'+area('Feedback','note')+'<h3>Saved notes ('+notes.length+')</h3>'+notes.map(n=>'<p>'+esc(n.area+' · '+n.note)+'</p>').join('')+(notes.length?'<button type="button" onclick="exportReview()">Export saved notes</button> ':''),'Save note',v=>{
  if(!v.note.trim())throw Error('Enter a comment first.')
  state.feedback=notes.concat({area:v.area,note:v.note.trim()});save();feedback()
  })
 }
-function reviewText(){return ['Access-X | Review 0.2',...state.feedback.map(x=>x.area+' — '+x.note)].join('\n\n')}
+function reviewText(){return ['Access-X | Review 0.3',...state.feedback.map(x=>x.area+' — '+x.note)].join('\n\n')}
 function exportReview(){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([reviewText()],{type:'text/plain'}))
